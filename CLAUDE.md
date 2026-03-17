@@ -32,3 +32,13 @@ Family management application designed to handle task execution, financial track
 - **Progress Updates:** Mark steps completed in `PROJECT_PLAN.md` immediately after finishing each one. Do not batch completions.
 - **Phase Boundaries:** Run `/clear` after completing all steps in a phase before starting the next phase.
 - **Completion Criteria:** Each step has deliverables and verification criteria -- both must be satisfied before marking a step complete.
+
+# Architecture Maintenance Directive
+- **Target File:** `ARCHITECTURE.md`
+- **Role:** This file represents the ground truth for high-level system design, data flow, and module dependencies.
+
+**Execution Rules:**
+1. **Context Retrieval:** Read `ARCHITECTURE.md` before planning new features, investigating systemic bugs, or performing maintenance tasks.
+2. **Structural Updates:** If a code implementation introduces a new module, alters an API contract, modifies database schemas, or changes cross-component data flow, update `ARCHITECTURE.md` to reflect these changes.
+3. **Exclusion:** Do not update `ARCHITECTURE.md` for localized bug fixes, styling changes, or internal function refactoring that does not affect the broader system map.
+4. **Validation:** Never write new architectural code without verifying the proposed design aligns with the current `ARCHITECTURE.md`. If a deviation is necessary, propose the change to the map first.
