@@ -10,6 +10,20 @@ class LoginViewModel: ObservableObject {
     private let authService = AuthService.shared
     private let sessionManager = SessionManager.shared
 
+#if DEBUG
+    func devLogin(role: UserRole) {
+        let user = User(
+            id: UUID(),
+            email: "dev-\(role.rawValue)@familyapp.local",
+            displayName: role.rawValue.capitalized,
+            role: role,
+            dateOfBirth: nil,
+            createdAt: ""
+        )
+        sessionManager.currentUser = user
+    }
+#endif
+
     func login() async {
         guard !email.isEmpty, !password.isEmpty else {
             errorMessage = "Please enter email and password"

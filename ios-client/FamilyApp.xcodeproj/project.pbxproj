@@ -22,6 +22,11 @@
 		AA000111 /* TeenListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000110 /* TeenListView.swift */; };
 		AA000113 /* ChildGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000112 /* ChildGridView.swift */; };
 		BB000001 /* RoleRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000010 /* RoleRoutingTests.swift */; };
+		AA000201 /* Transaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000200 /* Transaction.swift */; };
+		AA000203 /* LedgerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000202 /* LedgerService.swift */; };
+		AA000205 /* LedgerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000204 /* LedgerViewModel.swift */; };
+		AA000207 /* LedgerSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000206 /* LedgerSectionView.swift */; };
+		AA000209 /* TeenLedgerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000208 /* TeenLedgerView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,6 +57,11 @@
 		AA000112 /* ChildGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChildGridView.swift; sourceTree = "<group>"; };
 		BB000010 /* RoleRoutingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoleRoutingTests.swift; sourceTree = "<group>"; };
 		BB000020 /* FamilyAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FamilyAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA000200 /* Transaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transaction.swift; sourceTree = "<group>"; };
+		AA000202 /* LedgerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerService.swift; sourceTree = "<group>"; };
+		AA000204 /* LedgerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerViewModel.swift; sourceTree = "<group>"; };
+		AA000206 /* LedgerSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerSectionView.swift; sourceTree = "<group>"; };
+		AA000208 /* TeenLedgerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeenLedgerView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,6 +127,7 @@
 			isa = PBXGroup;
 			children = (
 				AA000100 /* User.swift */,
+				AA000200 /* Transaction.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -138,6 +149,7 @@
 			isa = PBXGroup;
 			children = (
 				AA000108 /* LoginViewModel.swift */,
+				AA000204 /* LedgerViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -148,6 +160,7 @@
 				AA000102 /* AuthService.swift */,
 				AA000104 /* KeychainHelper.swift */,
 				AA00010A /* SessionManager.swift */,
+				AA000202 /* LedgerService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -156,6 +169,7 @@
 			isa = PBXGroup;
 			children = (
 				AA00010E /* AdminDashboardView.swift */,
+				AA000206 /* LedgerSectionView.swift */,
 			);
 			path = Admin;
 			sourceTree = "<group>";
@@ -164,6 +178,7 @@
 			isa = PBXGroup;
 			children = (
 				AA000110 /* TeenListView.swift */,
+				AA000208 /* TeenLedgerView.swift */,
 			);
 			path = Teen;
 			sourceTree = "<group>";
@@ -295,6 +310,11 @@
 				AA00010F /* AdminDashboardView.swift in Sources */,
 				AA000111 /* TeenListView.swift in Sources */,
 				AA000113 /* ChildGridView.swift in Sources */,
+				AA000201 /* Transaction.swift in Sources */,
+				AA000203 /* LedgerService.swift in Sources */,
+				AA000205 /* LedgerViewModel.swift in Sources */,
+				AA000207 /* LedgerSectionView.swift in Sources */,
+				AA000209 /* TeenLedgerView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

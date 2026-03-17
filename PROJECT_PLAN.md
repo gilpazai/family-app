@@ -162,7 +162,7 @@
 
 ## Phase 2: Virtual Ledger & Cashflow
 
-### [ ] 2.1 -- PostgreSQL Transactions Table (Append-Only)
+### [x] 2.1 -- PostgreSQL Transactions Table (Append-Only)
 **Description:** Migration `003_create_transactions_table.sql`. Columns: id (UUID PK), user_id (FK), amount (NUMERIC 12,2), type (CHECK: credit/debit), description, reference_id (nullable UUID), created_at. Add RULE or trigger preventing UPDATE and DELETE. No updated_at column.
 **Deliverables:**
 - `database/migrations/003_create_transactions_table.sql`
@@ -170,7 +170,7 @@
 
 ---
 
-### [ ] 2.2 -- Backend Ledger Balance Endpoint
+### [x] 2.2 -- Backend Ledger Balance Endpoint
 **Description:** `GET /ledger/balance/:userId` in `backend/src/routes/ledger.js`. Compute SUM(credit) - SUM(debit). Admin can query any user; others only own. Protected by authenticate middleware.
 **Deliverables:**
 - `backend/src/routes/ledger.js` with balance endpoint
@@ -178,7 +178,7 @@
 
 ---
 
-### [ ] 2.3 -- Backend Ledger Transaction History
+### [x] 2.3 -- Backend Ledger Transaction History
 **Description:** `GET /ledger/transactions/:userId` with pagination (?limit=20&offset=0). Same RBAC as balance.
 **Deliverables:**
 - Transaction history endpoint with pagination
@@ -186,7 +186,7 @@
 
 ---
 
-### [ ] 2.4 -- Backend Manual Deduction Endpoint
+### [x] 2.4 -- Backend Manual Deduction Endpoint
 **Description:** `POST /ledger/deduction` (admin only via authorize('admin')). Accept {userId, amount, description}. Insert debit transaction. Return 201 with transaction and updated balance.
 **Deliverables:**
 - Deduction endpoint restricted to admin
@@ -194,7 +194,7 @@
 
 ---
 
-### [ ] 2.5 -- Backend Ledger Math Tests
+### [x] 2.5 -- Backend Ledger Math Tests
 **Description:** `backend/src/__tests__/ledger.test.js`. Tests: zero balance (no transactions), single credit, mixed credits/debits, concurrent deductions (Promise.all), negative amount rejected (400), overdraft behavior documented.
 **Deliverables:**
 - `backend/src/__tests__/ledger.test.js` with 6+ tests
@@ -202,7 +202,7 @@
 
 ---
 
-### [ ] 2.6 -- Backend Immutability Enforcement Test
+### [x] 2.6 -- Backend Immutability Enforcement Test
 **Description:** `backend/src/__tests__/ledger.immutability.test.js`. Tests: UPDATE on transactions throws error. DELETE on transactions throws error.
 **Deliverables:**
 - `backend/src/__tests__/ledger.immutability.test.js` with 2 tests
@@ -210,7 +210,7 @@
 
 ---
 
-### [ ] 2.7 -- iOS Transaction Model and LedgerService
+### [x] 2.7 -- iOS Transaction Model and LedgerService
 **Description:** `Models/Transaction.swift` matching backend schema. `Services/LedgerService.swift` with fetchBalance, fetchTransactions, submitDeduction.
 **Deliverables:**
 - `Models/Transaction.swift`
@@ -219,7 +219,7 @@
 
 ---
 
-### [ ] 2.8 -- iOS LedgerViewModel
+### [x] 2.8 -- iOS LedgerViewModel
 **Description:** `ViewModels/LedgerViewModel.swift` (ObservableObject). Published: balance, transactions, isLoading, errorMessage. Methods: loadBalance, loadTransactions, submitDeduction. Role-aware (admin can deduct, others cannot).
 **Deliverables:**
 - `ViewModels/LedgerViewModel.swift`
@@ -227,7 +227,7 @@
 
 ---
 
-### [ ] 2.9 -- iOS Admin Deduction Keypad UI
+### [x] 2.9 -- iOS Admin Deduction Keypad UI
 **Description:** `Views/Admin/LedgerSectionView.swift` with balance display and numeric keypad (0-9, decimal, clear, submit) + description field. Embedded in AdminDashboardView.
 **Deliverables:**
 - `Views/Admin/LedgerSectionView.swift`
@@ -236,7 +236,7 @@
 
 ---
 
-### [ ] 2.10 -- iOS Teen Read-Only Ledger History
+### [x] 2.10 -- iOS Teen Read-Only Ledger History
 **Description:** `Views/Teen/TeenLedgerView.swift` with balance header and scrollable transaction List. No edit/deduction controls. Embedded in TeenListView.
 **Deliverables:**
 - `Views/Teen/TeenLedgerView.swift`
@@ -244,7 +244,7 @@
 
 ---
 
-### [ ] 2.11 -- Phase 2 Commit
+### [x] 2.11 -- Phase 2 Commit
 **Description:** Run all backend tests. Verify iOS builds. Commit all Phase 2 work.
 **Deliverables:**
 - All Phase 2 code committed

@@ -47,6 +47,25 @@ struct LoginView: View {
             .disabled(viewModel.isLoading)
             .accessibilityIdentifier("signInButton")
 
+            #if DEBUG
+            VStack(spacing: 8) {
+                Text("Dev Login")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+
+                HStack(spacing: 12) {
+                    ForEach([UserRole.admin, .teen, .child], id: \.rawValue) { role in
+                        Button(role.rawValue.capitalized) {
+                            viewModel.devLogin(role: role)
+                        }
+                        .buttonStyle(.bordered)
+                        .font(.caption)
+                    }
+                }
+            }
+            .padding(.top, 8)
+            #endif
+
             Spacer()
         }
         .padding(.horizontal, 32)
