@@ -11,7 +11,28 @@
 		AA000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000011 /* ContentView.swift */; };
 		AA000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000012 /* Assets.xcassets */; };
 		AA000004 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000013 /* Preview Assets.xcassets */; };
+		AA000101 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000100 /* User.swift */; };
+		AA000103 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000102 /* AuthService.swift */; };
+		AA000105 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000104 /* KeychainHelper.swift */; };
+		AA000107 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000106 /* LoginView.swift */; };
+		AA000109 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000108 /* LoginViewModel.swift */; };
+		AA00010B /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00010A /* SessionManager.swift */; };
+		AA00010D /* RootRouterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00010C /* RootRouterView.swift */; };
+		AA00010F /* AdminDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00010E /* AdminDashboardView.swift */; };
+		AA000111 /* TeenListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000110 /* TeenListView.swift */; };
+		AA000113 /* ChildGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000112 /* ChildGridView.swift */; };
+		BB000001 /* RoleRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000010 /* RoleRoutingTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BB000070 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000070 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA000050;
+			remoteInfo = FamilyApp;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		AA000010 /* FamilyAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyAppApp.swift; sourceTree = "<group>"; };
@@ -19,10 +40,29 @@
 		AA000012 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA000013 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		AA000020 /* FamilyApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FamilyApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA000100 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		AA000102 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		AA000104 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		AA000106 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		AA000108 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
+		AA00010A /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionManager.swift; sourceTree = "<group>"; };
+		AA00010C /* RootRouterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootRouterView.swift; sourceTree = "<group>"; };
+		AA00010E /* AdminDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminDashboardView.swift; sourceTree = "<group>"; };
+		AA000110 /* TeenListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeenListView.swift; sourceTree = "<group>"; };
+		AA000112 /* ChildGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChildGridView.swift; sourceTree = "<group>"; };
+		BB000010 /* RoleRoutingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoleRoutingTests.swift; sourceTree = "<group>"; };
+		BB000020 /* FamilyAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FamilyAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		AA000030 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB000030 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -36,6 +76,7 @@
 			isa = PBXGroup;
 			children = (
 				AA000041 /* FamilyApp */,
+				BB000040 /* FamilyAppUITests */,
 				AA000042 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -59,13 +100,23 @@
 			isa = PBXGroup;
 			children = (
 				AA000020 /* FamilyApp.app */,
+				BB000020 /* FamilyAppUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		BB000040 /* FamilyAppUITests */ = {
+			isa = PBXGroup;
+			children = (
+				BB000010 /* RoleRoutingTests.swift */,
+			);
+			path = FamilyAppUITests;
 			sourceTree = "<group>";
 		};
 		AA000043 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				AA000100 /* User.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -74,6 +125,11 @@
 			isa = PBXGroup;
 			children = (
 				AA000011 /* ContentView.swift */,
+				AA000106 /* LoginView.swift */,
+				AA00010C /* RootRouterView.swift */,
+				AA000114 /* Admin */,
+				AA000115 /* Teen */,
+				AA000116 /* Child */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -81,6 +137,7 @@
 		AA000045 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				AA000108 /* LoginViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -88,8 +145,35 @@
 		AA000046 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				AA000102 /* AuthService.swift */,
+				AA000104 /* KeychainHelper.swift */,
+				AA00010A /* SessionManager.swift */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		AA000114 /* Admin */ = {
+			isa = PBXGroup;
+			children = (
+				AA00010E /* AdminDashboardView.swift */,
+			);
+			path = Admin;
+			sourceTree = "<group>";
+		};
+		AA000115 /* Teen */ = {
+			isa = PBXGroup;
+			children = (
+				AA000110 /* TeenListView.swift */,
+			);
+			path = Teen;
+			sourceTree = "<group>";
+		};
+		AA000116 /* Child */ = {
+			isa = PBXGroup;
+			children = (
+				AA000112 /* ChildGridView.swift */,
+			);
+			path = Child;
 			sourceTree = "<group>";
 		};
 		AA000047 /* Utilities */ = {
@@ -127,6 +211,23 @@
 			productReference = AA000020 /* FamilyApp.app */;
 			productType = "com.apple.product-type.application";
 		};
+		BB000050 /* FamilyAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BB000060 /* Build configuration list for PBXNativeTarget "FamilyAppUITests" */;
+			buildPhases = (
+				BB000051 /* Sources */,
+				BB000030 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BB000071 /* PBXTargetDependency */,
+			);
+			name = FamilyAppUITests;
+			productName = FamilyAppUITests;
+			productReference = BB000020 /* FamilyAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -139,6 +240,10 @@
 				TargetAttributes = {
 					AA000050 = {
 						CreatedOnToolsVersion = 15.0;
+					};
+					BB000050 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = AA000050;
 					};
 				};
 			};
@@ -156,6 +261,7 @@
 			projectRoot = "";
 			targets = (
 				AA000050 /* FamilyApp */,
+				BB000050 /* FamilyAppUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -179,10 +285,36 @@
 			files = (
 				AA000002 /* ContentView.swift in Sources */,
 				AA000001 /* FamilyAppApp.swift in Sources */,
+				AA000101 /* User.swift in Sources */,
+				AA000103 /* AuthService.swift in Sources */,
+				AA000105 /* KeychainHelper.swift in Sources */,
+				AA000107 /* LoginView.swift in Sources */,
+				AA000109 /* LoginViewModel.swift in Sources */,
+				AA00010B /* SessionManager.swift in Sources */,
+				AA00010D /* RootRouterView.swift in Sources */,
+				AA00010F /* AdminDashboardView.swift in Sources */,
+				AA000111 /* TeenListView.swift in Sources */,
+				AA000113 /* ChildGridView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB000051 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB000001 /* RoleRoutingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BB000071 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA000050 /* FamilyApp */;
+			targetProxy = BB000070 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		AA000080 /* Debug */ = {
@@ -358,6 +490,40 @@
 			};
 			name = Release;
 		};
+		BB000082 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.familyapp.FamilyAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FamilyApp;
+			};
+			name = Debug;
+		};
+		BB000083 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.familyapp.FamilyAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FamilyApp;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -375,6 +541,15 @@
 			buildConfigurations = (
 				AA000080 /* Debug */,
 				AA000081 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BB000060 /* Build configuration list for PBXNativeTarget "FamilyAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB000082 /* Debug */,
+				BB000083 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

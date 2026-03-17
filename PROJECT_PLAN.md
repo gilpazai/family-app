@@ -48,7 +48,7 @@
 
 ---
 
-### [ ] 0.5 -- Initialize Git Repository
+### [x] 0.5 -- Initialize Git Repository
 **Description:** `git init` at project root. Add `.gitignore` covering Node, iOS, env, and OS files. Stage all Phase 0 files and create initial commit.
 **Deliverables:**
 - `.git/` directory at project root
@@ -60,7 +60,7 @@
 
 ## Phase 1: Identity & Access Management
 
-### [ ] 1.1 -- PostgreSQL Users Table Schema
+### [x] 1.1 -- PostgreSQL Users Table Schema
 **Description:** Migration `002_create_users_table.sql`. Columns: id (UUID PK), email (UNIQUE), password_hash, display_name, role (CHECK: admin/teen/child), date_of_birth, created_at, updated_at. Index on email.
 **Deliverables:**
 - `database/migrations/002_create_users_table.sql`
@@ -68,7 +68,7 @@
 
 ---
 
-### [ ] 1.2 -- Backend Database Connection Module
+### [x] 1.2 -- Backend Database Connection Module
 **Description:** Create `backend/src/config/database.js` (pg.Pool from DATABASE_URL) and `backend/src/utils/db.js` (query helper).
 **Deliverables:**
 - `backend/src/config/database.js`
@@ -77,7 +77,7 @@
 
 ---
 
-### [ ] 1.3 -- Backend User Registration Endpoint
+### [x] 1.3 -- Backend User Registration Endpoint
 **Description:** `POST /auth/register` in `backend/src/routes/auth.js`. Accept email, password, displayName, role, dateOfBirth. Hash password with bcryptjs. Insert into users. Return 201. Validate role (400 on invalid). Reject duplicate email (409).
 **Deliverables:**
 - `backend/src/routes/auth.js` with register endpoint
@@ -87,7 +87,7 @@
 
 ---
 
-### [ ] 1.4 -- Backend Login Endpoint with JWT
+### [x] 1.4 -- Backend Login Endpoint with JWT
 **Description:** `POST /auth/login` in `auth.js`. Verify email/password, sign JWT with {userId, email, role}, 24h expiry. Return token + user object. 401 on bad credentials.
 **Deliverables:**
 - Login endpoint in `backend/src/routes/auth.js`
@@ -95,7 +95,7 @@
 
 ---
 
-### [ ] 1.5 -- Backend JWT Auth Middleware
+### [x] 1.5 -- Backend JWT Auth Middleware
 **Description:** `backend/src/middleware/auth.js` exporting `authenticate` (verify Bearer token, attach req.user) and `authorize(...roles)` (check role, 403 if unauthorized).
 **Deliverables:**
 - `backend/src/middleware/auth.js`
@@ -103,7 +103,7 @@
 
 ---
 
-### [ ] 1.6 -- Backend Auth Unit Tests
+### [x] 1.6 -- Backend Auth Unit Tests
 **Description:** `backend/src/__tests__/auth.routes.test.js` with jest/supertest. Tests: register success, duplicate email (409), invalid role (400), login success, login fail (401), JWT contains correct role.
 **Deliverables:**
 - `backend/src/__tests__/auth.routes.test.js` with 6+ tests
@@ -111,7 +111,7 @@
 
 ---
 
-### [ ] 1.7 -- iOS AuthService and Token Storage
+### [x] 1.7 -- iOS AuthService and Token Storage
 **Description:** `Services/AuthService.swift` with async `login(email:password:)`. `Services/KeychainHelper.swift` for JWT storage. `Models/User.swift` with `UserRole` enum (.admin, .teen, .child).
 **Deliverables:**
 - `Services/AuthService.swift`
@@ -121,7 +121,7 @@
 
 ---
 
-### [ ] 1.8 -- iOS LoginView and LoginViewModel
+### [x] 1.8 -- iOS LoginView and LoginViewModel
 **Description:** `Views/LoginView.swift` with email/password fields and sign-in button. `ViewModels/LoginViewModel.swift` (ObservableObject) with email, password, isLoading, errorMessage. `Services/SessionManager.swift` holding current User and token.
 **Deliverables:**
 - `Views/LoginView.swift`
@@ -131,7 +131,7 @@
 
 ---
 
-### [ ] 1.9 -- iOS RootRouterView
+### [x] 1.9 -- iOS RootRouterView
 **Description:** `Views/RootRouterView.swift` reading SessionManager.currentUser.role. Routes: .admin -> AdminDashboardView, .teen -> TeenListView, .child -> ChildGridView, nil -> LoginView. Create placeholder stubs for each role view in `Views/Admin/`, `Views/Teen/`, `Views/Child/`.
 **Deliverables:**
 - `Views/RootRouterView.swift`
@@ -143,7 +143,7 @@
 
 ---
 
-### [ ] 1.10 -- iOS UI Tests for Routing
+### [x] 1.10 -- iOS UI Tests for Routing
 **Description:** `FamilyAppUITests/RoleRoutingTests.swift` with 3 tests (one per role). Use accessibility identifiers to assert correct view is displayed.
 **Deliverables:**
 - `FamilyAppUITests/RoleRoutingTests.swift`
@@ -152,7 +152,7 @@
 
 ---
 
-### [ ] 1.11 -- Phase 1 Integration Smoke Test and Commit
+### [x] 1.11 -- Phase 1 Integration Smoke Test and Commit
 **Description:** End-to-end: start backend, register admin, login, verify JWT, confirm iOS routing. Commit all Phase 1 work.
 **Deliverables:**
 - All Phase 1 code committed
