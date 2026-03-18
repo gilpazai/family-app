@@ -16,7 +16,7 @@ enum AuthError: LocalizedError {
 
 class AuthService {
     static let shared = AuthService()
-    private let baseURL = "http://localhost:3000"
+    private let baseURL = "https://backend-six-taupe-97.vercel.app"
 
     private init() {}
 

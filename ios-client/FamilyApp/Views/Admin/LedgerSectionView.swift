@@ -35,7 +35,7 @@ struct LedgerSectionView: View {
             Text("Balance")
                 .font(.caption)
                 .foregroundColor(.secondary)
-            Text("$\(viewModel.balance as NSDecimalNumber, formatter: decimalFormatter)")
+            Text("$\(NSDecimalNumber(decimal: viewModel.balance), formatter: decimalFormatter)")
                 .font(.system(size: 40, weight: .bold, design: .rounded))
         }
     }
@@ -75,7 +75,7 @@ struct LedgerSectionView: View {
 
     private var submitButton: some View {
         Button {
-            Task {
+            _Concurrency.Task {
                 let amount = Decimal(string: amountInput) ?? 0
                 await viewModel.submitDeduction(userId: userId, amount: amount, description: description)
                 if viewModel.errorMessage == nil {

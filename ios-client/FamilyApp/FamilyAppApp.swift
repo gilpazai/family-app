@@ -20,6 +20,7 @@ struct FamilyAppApp: App {
             SessionManager.shared.currentUser = testUser
         }
         #endif
+        _Concurrency.Task { await NotificationService.shared.requestPermission() }
     }
 
     var body: some Scene {

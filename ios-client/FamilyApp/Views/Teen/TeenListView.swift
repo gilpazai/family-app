@@ -4,13 +4,18 @@ struct TeenListView: View {
     @ObservedObject private var sessionManager = SessionManager.shared
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if let userId = sessionManager.currentUser?.id.uuidString {
-                    TeenLedgerView(userId: userId)
+        TabView {
+            TeenTaskListView()
+                .tabItem {
+                    Label("Tasks", systemImage: "checklist")
                 }
+
+            if let userId = sessionManager.currentUser?.id.uuidString {
+                TeenLedgerView(userId: userId)
+                    .tabItem {
+                        Label("Ledger", systemImage: "dollarsign.circle")
+                    }
             }
-            .navigationTitle("My Tasks")
         }
         .accessibilityIdentifier("teenListView")
     }

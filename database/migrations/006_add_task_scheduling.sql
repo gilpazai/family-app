@@ -1,0 +1,4 @@
+ALTER TABLE tasks
+  ADD COLUMN IF NOT EXISTS due_date DATE,
+  ADD COLUMN IF NOT EXISTS due_time TIME,
+  ADD COLUMN IF NOT EXISTS notification_minutes_before INTEGER DEFAULT 30;

@@ -2,7 +2,7 @@ import Foundation
 
 class LedgerService {
     static let shared = LedgerService()
-    private let baseURL = "http://localhost:3000"
+    private let baseURL = "https://backend-six-taupe-97.vercel.app"
 
     private init() {}
 

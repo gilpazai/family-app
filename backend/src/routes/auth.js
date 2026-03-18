@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { query } = require('../utils/db');
+const { authenticate, authorize } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -84,6 +85,28 @@ router.post('/login', async (req, res) => {
         dateOfBirth: user.date_of_birth,
         createdAt: user.created_at,
       },
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+router.get('/users', authenticate, authorize('admin'), async (req, res) => {
+  try {
+    const result = await query(
+      `SELECT id, email, display_name, role, date_of_birth, created_at
+       FROM users
+       ORDER BY created_at ASC`
+    );
+    res.json({
+      users: result.rows.map(u => ({
+        id: u.id,
+        email: u.email,
+        displayName: u.display_name,
+        role: u.role,
+        dateOfBirth: u.date_of_birth,
+        createdAt: u.created_at,
+      })),
     });
   } catch (err) {
     res.status(500).json({ error: 'Internal server error' });

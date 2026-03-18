@@ -1,6 +1,6 @@
 # Family Management App -- Project Plan
 
-**Total Steps:** 54 | **Phases:** 6
+**Total Steps:** 68 | **Phases:** 8
 **Status Key:** `[ ]` Pending | `[~]` In Progress | `[x]` Done
 
 ---
@@ -254,7 +254,7 @@
 
 ## Phase 3: Task & Chore Engine
 
-### [ ] 3.1 -- PostgreSQL Tasks Table Schema
+### [x] 3.1 -- PostgreSQL Tasks Table Schema
 **Description:** Migration `004_create_tasks_table.sql`. Columns: id (UUID PK), assignee_id (FK nullable), created_by (FK), title, description, reward_amount (NUMERIC, CHECK >= 0), status (CHECK: draft/assigned/pending_review/completed, DEFAULT draft), requires_photo (BOOLEAN DEFAULT false), photo_url (nullable), created_at, updated_at.
 **Deliverables:**
 - `database/migrations/004_create_tasks_table.sql`
@@ -262,7 +262,7 @@
 
 ---
 
-### [ ] 3.2 -- Backend Task CRUD Endpoints
+### [x] 3.2 -- Backend Task CRUD Endpoints
 **Description:** `backend/src/routes/tasks.js`. POST /tasks (admin only, creates draft). GET /tasks (role-filtered). GET /tasks/:id. PATCH /tasks/:id (status transitions + assignment).
 **Deliverables:**
 - `backend/src/routes/tasks.js` with 4 endpoints
@@ -270,7 +270,7 @@
 
 ---
 
-### [ ] 3.3 -- Backend Task State Machine
+### [x] 3.3 -- Backend Task State Machine
 **Description:** `backend/src/services/taskStateMachine.js`. Export `validateTransition(currentStatus, newStatus, userRole)`. Rules: draft->assigned (admin), assigned->pending_review (assignee), pending_review->completed (admin). Photo required check at pending_review transition.
 **Deliverables:**
 - `backend/src/services/taskStateMachine.js`
@@ -279,7 +279,7 @@
 
 ---
 
-### [ ] 3.4 -- Backend Task State Machine Tests
+### [x] 3.4 -- Backend Task State Machine Tests
 **Description:** `backend/src/__tests__/taskStateMachine.test.js`. 7+ tests: all valid transitions, all invalid transitions, photo requirement enforcement.
 **Deliverables:**
 - `backend/src/__tests__/taskStateMachine.test.js`
@@ -287,7 +287,7 @@
 
 ---
 
-### [ ] 3.5 -- Backend Auto-Credit on Task Completion
+### [x] 3.5 -- Backend Auto-Credit on Task Completion
 **Description:** In PATCH /tasks/:id, when transitioning to completed: insert credit transaction with user_id=assignee_id, amount=reward_amount, reference_id=task.id. Wrap in database transaction (BEGIN/COMMIT).
 **Deliverables:**
 - Updated PATCH handler with atomic ledger credit
@@ -295,7 +295,7 @@
 
 ---
 
-### [ ] 3.6 -- Backend Integration Test: Task -> Ledger
+### [x] 3.6 -- Backend Integration Test: Task -> Ledger
 **Description:** `backend/src/__tests__/taskLedger.integration.test.js`. Full flow: register admin+teen, create task (reward=5.00), assign to teen, teen->pending_review, admin->completed, assert teen balance=5.00, assert transaction.reference_id=task.id.
 **Deliverables:**
 - `backend/src/__tests__/taskLedger.integration.test.js`
@@ -303,7 +303,7 @@
 
 ---
 
-### [ ] 3.7 -- iOS Task Model and TaskService
+### [x] 3.7 -- iOS Task Model and TaskService
 **Description:** `Models/Task.swift` with TaskStatus enum. `Services/TaskService.swift` with fetchTasks, createTask, updateTaskStatus.
 **Deliverables:**
 - `Models/Task.swift`
@@ -312,7 +312,7 @@
 
 ---
 
-### [ ] 3.8 -- iOS TaskListViewModel
+### [x] 3.8 -- iOS TaskListViewModel
 **Description:** `ViewModels/TaskListViewModel.swift` (ObservableObject). Published: tasks, isLoading, errorMessage. Methods: loadTasks, completeTask, approveTask. Role-aware filtering.
 **Deliverables:**
 - `ViewModels/TaskListViewModel.swift`
@@ -320,7 +320,7 @@
 
 ---
 
-### [ ] 3.9 -- iOS Teen/Child Task Completion UI
+### [x] 3.9 -- iOS Teen/Child Task Completion UI
 **Description:** `Views/Teen/TeenTaskListView.swift` -- List with title, reward, "Mark Done" button. `Views/Child/ChildTaskGridView.swift` -- LazyVGrid of large icon cards with checkmark tap target.
 **Deliverables:**
 - `Views/Teen/TeenTaskListView.swift`
@@ -329,7 +329,7 @@
 
 ---
 
-### [ ] 3.10 -- iOS Admin Task Inbox
+### [x] 3.10 -- iOS Admin Task Inbox
 **Description:** `Views/Admin/AdminTaskInboxView.swift`. List of pending_review tasks with swipe-right (approve) and swipe-left (reject). Shows title, assignee, reward, photo thumbnail. Integrated into AdminDashboardView.
 **Deliverables:**
 - `Views/Admin/AdminTaskInboxView.swift`
@@ -337,7 +337,7 @@
 
 ---
 
-### [ ] 3.11 -- Phase 3 Commit
+### [x] 3.11 -- Phase 3 Commit
 **Description:** Run all tests (auth + ledger + task + integration). Verify iOS builds. Commit.
 **Deliverables:**
 - All Phase 3 code committed
@@ -347,7 +347,7 @@
 
 ## Phase 4: Logistics & NLP Ingestion
 
-### [ ] 4.1 -- Research LLM Structured Output APIs
+### [x] 4.1 -- Research LLM Structured Output APIs
 **Description:** Use subagent to research OpenAI (response_format/json_schema), Anthropic (tool_use), Gemini (response_mime_type + response_schema) structured output capabilities. Document in `backend/docs/llm-structured-output-research.md`.
 **Deliverables:**
 - `backend/docs/llm-structured-output-research.md`
@@ -355,7 +355,7 @@
 
 ---
 
-### [ ] 4.2 -- Define Event Draft JSON Schema
+### [x] 4.2 -- Define Event Draft JSON Schema
 **Description:** Create `backend/src/schemas/eventDraft.json`. Fields: title (string), date (ISO 8601), time (HH:MM), location (string), participants (string[]), notes (string), confidence (number 0-1).
 **Deliverables:**
 - `backend/src/schemas/eventDraft.json`
@@ -363,7 +363,7 @@
 
 ---
 
-### [ ] 4.3 -- PostgreSQL Event Drafts Table
+### [x] 4.3 -- PostgreSQL Event Drafts Table
 **Description:** Migration `005_create_event_drafts_table.sql`. Columns: id (UUID PK), raw_text (TEXT), parsed_data (JSONB), status (CHECK: draft/approved/rejected, DEFAULT draft), created_by (FK), created_at, updated_at.
 **Deliverables:**
 - `database/migrations/005_create_event_drafts_table.sql`
@@ -371,7 +371,7 @@
 
 ---
 
-### [ ] 4.4 -- Backend LLM Router Service
+### [x] 4.4 -- Backend LLM Router Service
 **Description:** `backend/src/services/llmRouter.js`. Export async `parseMessage(rawText, provider?)`. Select provider from env, call API with schema, validate response with ajv. Zero access to transactions/tasks tables.
 **Deliverables:**
 - `backend/src/services/llmRouter.js`
@@ -381,7 +381,7 @@
 
 ---
 
-### [ ] 4.5 -- Backend NLP Ingestion Endpoint
+### [x] 4.5 -- Backend NLP Ingestion Endpoint
 **Description:** `backend/src/routes/events.js`. POST /events/parse (rawText -> llmRouter -> insert draft). GET /events/drafts (admin). PATCH /events/drafts/:id (approve/reject).
 **Deliverables:**
 - `backend/src/routes/events.js` with 3 endpoints
@@ -389,7 +389,7 @@
 
 ---
 
-### [ ] 4.6 -- Backend NLP Mock Test
+### [x] 4.6 -- Backend NLP Mock Test
 **Description:** `backend/src/__tests__/nlpParser.test.js`. 5 informal WhatsApp messages, mock LLM responses, assert all validate against eventDraft schema with confidence 0-1.
 **Deliverables:**
 - `backend/src/__tests__/nlpParser.test.js` with 5 tests
@@ -397,7 +397,7 @@
 
 ---
 
-### [ ] 4.7 -- iOS Share Extension
+### [x] 4.7 -- iOS Share Extension
 **Description:** Add `FamilyAppShare` extension target. Accept text input. Call POST /events/parse. Use App Groups for JWT sharing between main app and extension.
 **Deliverables:**
 - `ios-client/FamilyAppShare/` extension
@@ -407,7 +407,7 @@
 
 ---
 
-### [ ] 4.8 -- iOS Event Draft Model and Service
+### [x] 4.8 -- iOS Event Draft Model and Service
 **Description:** `Models/EventDraft.swift` matching backend. `Services/EventService.swift` with parseMessage, fetchDrafts, updateDraftStatus.
 **Deliverables:**
 - `Models/EventDraft.swift`
@@ -416,7 +416,7 @@
 
 ---
 
-### [ ] 4.9 -- iOS Admin Event Draft Review UI
+### [x] 4.9 -- iOS Admin Event Draft Review UI
 **Description:** `Views/Admin/EventDraftReviewView.swift`. List of drafts with title, date/time, location, confidence (color: green>0.8, yellow 0.5-0.8, red<0.5). Swipe approve/reject. Collapsible raw text. `ViewModels/EventDraftViewModel.swift`.
 **Deliverables:**
 - `Views/Admin/EventDraftReviewView.swift`
@@ -425,7 +425,7 @@
 
 ---
 
-### [ ] 4.10 -- Phase 4 Commit
+### [x] 4.10 -- Phase 4 Commit
 **Description:** Run all tests. Verify both iOS targets build. Commit.
 **Deliverables:**
 - All Phase 4 code committed
@@ -435,7 +435,7 @@
 
 ## Phase 5: Security Audit & Hardening
 
-### [ ] 5.1 -- Audit: No API Keys in iOS Client
+### [x] 5.1 -- Audit: No API Keys in iOS Client
 **Description:** Search `ios-client/` for hardcoded keys/secrets. Document in `docs/security-audit.md`.
 **Deliverables:**
 - `docs/security-audit.md` (section 1)
@@ -443,7 +443,7 @@
 
 ---
 
-### [ ] 5.2 -- Audit: Prompt Injection Protection
+### [x] 5.2 -- Audit: Prompt Injection Protection
 **Description:** Review llmRouter.js for injection vulnerabilities. Add test with malicious rawText. Verify LLM service has no import of transactions/tasks modules.
 **Deliverables:**
 - Updated `docs/security-audit.md` (section 2)
@@ -452,7 +452,7 @@
 
 ---
 
-### [ ] 5.3 -- Audit: JWT Validation on All Routes
+### [x] 5.3 -- Audit: JWT Validation on All Routes
 **Description:** Test every protected endpoint returns 401 without token. `backend/src/__tests__/security.routes.test.js`.
 **Deliverables:**
 - `backend/src/__tests__/security.routes.test.js`
@@ -461,7 +461,7 @@
 
 ---
 
-### [ ] 5.4 -- Audit: RBAC on All Routes
+### [x] 5.4 -- Audit: RBAC on All Routes
 **Description:** Test wrong-role access returns 403 on all role-restricted endpoints. Add to security.routes.test.js.
 **Deliverables:**
 - Additional RBAC tests
@@ -469,7 +469,7 @@
 
 ---
 
-### [ ] 5.5 -- Fix Vulnerabilities
+### [x] 5.5 -- Fix Vulnerabilities
 **Description:** Address findings from 5.1-5.4. Add express-rate-limit and helmet. Apply to index.js.
 **Deliverables:**
 - All vulnerabilities fixed
@@ -478,10 +478,143 @@
 
 ---
 
-### [ ] 5.6 -- Final Test Suite and Documentation
+### [x] 5.6 -- Final Test Suite and Documentation
 **Description:** Run complete test suite. Build both iOS targets. Update root README.md with architecture, setup, testing, env vars, and API endpoint docs.
 **Deliverables:**
 - Updated `README.md`
 - All tests passing
 - Final commit
 **Verification:** `npm test` all green. `xcodebuild build` succeeds. README is comprehensive.
+
+---
+
+## Phase 7: Task Management UX Overhaul
+
+### [x] 7.1 -- Add due_date and notification_window to Tasks Schema
+**Description:** New migration `006_add_task_scheduling.sql`. Add columns: `due_date` (DATE, nullable), `due_time` (TIME, nullable), `notification_minutes_before` (INTEGER, nullable, default 30). Update backend `POST /tasks` and `PATCH /tasks/:id` to accept and persist these fields.
+**Deliverables:**
+- `database/migrations/006_add_task_scheduling.sql`
+- Updated `backend/src/routes/tasks.js` to handle new fields on create/update
+**Verification:** Migration runs. Task creation with due_date succeeds. API returns new fields.
+
+---
+
+### [x] 7.2 -- Update iOS Task Model for Scheduling Fields
+**Description:** Add `dueDate: String?`, `dueTime: String?`, `notificationMinutesBefore: Int?` to `Models/Task.swift` with matching CodingKeys. Update `TaskService.createTask()` to accept and send these fields.
+**Deliverables:**
+- Updated `Models/Task.swift`
+- Updated `Services/TaskService.swift`
+**Verification:** iOS builds. Model decodes new fields from API.
+
+---
+
+### [x] 7.3 -- Admin "Create Task" Form View
+**Description:** `Views/Admin/CreateTaskView.swift` — a sheet/modal with: title, description, reward amount, assignee picker (from family members), due date picker, due time picker, notification window picker (15/30/60 min), requires_photo toggle. `ViewModels/CreateTaskViewModel.swift` — handles form state, validation, calls `TaskService.createTask()`, auto-assigns (draft -> assigned) if assignee selected.
+**Deliverables:**
+- `Views/Admin/CreateTaskView.swift`
+- `ViewModels/CreateTaskViewModel.swift`
+**Verification:** Preview renders form. All fields bound to view model.
+
+---
+
+### [x] 7.4 -- Redesign Admin Dashboard as TabView
+**Description:** Convert `AdminDashboardView` from a single ScrollView into a `TabView` with 3 tabs:
+1. **Today** — Daily task overview grouped by child, showing task title + status badge (assigned/pending_review/completed) + due time. "+" button in nav bar opens CreateTaskView.
+2. **Money** — Ledger section (existing `LedgerSectionView` + per-child balance cards).
+3. **Family** — Family members list + event drafts.
+Move `AdminTaskInboxView` (pending reviews) into a section at the top of the Today tab.
+**Deliverables:**
+- Rewritten `Views/Admin/AdminDashboardView.swift` with TabView
+- New `Views/Admin/AdminTodayView.swift` — today's tasks grouped by kid
+**Verification:** Preview shows 3 tabs. Today tab lists tasks with status. Money tab shows ledger. Family tab shows members.
+
+---
+
+### [x] 7.5 -- Backend: Filter Tasks by Date
+**Description:** Add `GET /tasks?date=YYYY-MM-DD` query param support. When provided, return only tasks where `due_date = date`. Admin sees all kids' tasks; kids see only their own. Also add `GET /tasks?status=assigned,pending_review` multi-status filter.
+**Deliverables:**
+- Updated `backend/src/routes/tasks.js` GET endpoint with date and status filters
+**Verification:** `GET /tasks?date=2026-03-18` returns only today's tasks. Filters combine correctly.
+
+---
+
+### [x] 7.6 -- iOS Today View: Grouped Task List
+**Description:** `AdminTodayView` fetches tasks for today (via date filter), groups them by assignee (child name), and displays each group as a section. Each task row shows: title, due time, status badge (color-coded: blue=assigned, orange=pending_review, green=completed). Tapping a pending_review task shows approve/reject actions inline.
+**Deliverables:**
+- `Views/Admin/AdminTodayView.swift` fully functional
+- Task status badge component
+**Verification:** Preview shows grouped tasks with status badges.
+
+---
+
+### [x] 7.7 -- Update Teen/Child Views to Show All Task Statuses
+**Description:** Currently teen/child views only show `assigned` tasks. Update to show all statuses: assigned (actionable), pending_review (waiting), completed (done with checkmark). Group by status or show status badge on each row/card.
+**Deliverables:**
+- Updated `Views/Teen/TeenTaskListView.swift`
+- Updated `Views/Child/ChildTaskGridView.swift`
+- Updated `TaskListViewModel` to expose all tasks (not just assigned/pendingReview)
+**Verification:** Teen sees tasks in all states. Child grid shows completed tasks grayed out.
+
+---
+
+### [x] 7.8 -- Backend + iOS Tests for New Features
+**Description:** Backend tests for date filtering, new task fields. iOS syntax verification for all new/updated files.
+**Deliverables:**
+- `backend/src/__tests__/taskScheduling.test.js`
+- All iOS files compile
+**Verification:** `npm test` passes. iOS builds.
+
+---
+
+### [x] 7.9 -- Update ARCHITECTURE.md and Phase 7 Commit
+**Description:** Update ARCHITECTURE.md with new task schema fields, new views, updated API contracts. Commit all Phase 7 work.
+**Deliverables:**
+- Updated `ARCHITECTURE.md`
+- All Phase 7 code committed
+**Verification:** Architecture doc reflects current system. Git status clean.
+
+---
+
+## Phase 8: Task CRUD + Local Notifications
+
+### [x] 8.1 -- Backend DELETE + duplicate + PATCH full-edit
+**Description:** Extend PATCH /tasks/:id to support editing title, description, rewardAmount, requiresPhoto without requiring status. Add DELETE /tasks/:id (admin only). Add POST /tasks/:id/duplicate (admin only).
+**Deliverables:**
+- Updated `backend/src/routes/tasks.js` with new routes and extended PATCH
+**Verification:** DELETE returns 204. Duplicate returns 201 with new task. PATCH edits fields.
+
+---
+
+### [x] 8.2 -- iOS TaskService new methods
+**Description:** Add updateTask, deleteTask, duplicateTask to TaskService.
+**Deliverables:**
+- Updated `ios-client/FamilyApp/Services/TaskService.swift`
+**Verification:** Build succeeds.
+
+---
+
+### [x] 8.3 -- iOS CreateTaskViewModel/View edit mode
+**Description:** Extend CreateTaskViewModel with editingTask init to pre-populate form. Extend CreateTaskView with edit init overload and dynamic title.
+**Deliverables:**
+- Updated `ios-client/FamilyApp/ViewModels/CreateTaskViewModel.swift`
+- Updated `ios-client/FamilyApp/Views/Admin/CreateTaskView.swift`
+**Verification:** Edit sheet pre-populates and saves correctly.
+
+---
+
+### [x] 8.4 -- iOS context menu + edit sheet in AdminTodayView
+**Description:** Add context menu to TaskStatusRowView (Edit, Duplicate, Delete). Add edit sheet to AdminTodayView using sheet(item:).
+**Deliverables:**
+- Updated `ios-client/FamilyApp/Views/Admin/AdminTodayView.swift`
+**Verification:** Long-press on task row shows Edit/Duplicate/Delete options.
+
+---
+
+### [x] 8.5 -- NotificationService + permission request + reschedule hooks
+**Description:** Create NotificationService with rescheduleAll, cancel, schedule. Hook into loadTasks, completeTask, approveTask, deleteTask. Request permission at app launch.
+**Deliverables:**
+- New `ios-client/FamilyApp/Services/NotificationService.swift`
+- Updated `ios-client/FamilyApp/ViewModels/TaskListViewModel.swift`
+- Updated `ios-client/FamilyApp/FamilyAppApp.swift`
+- Updated `ios-client/FamilyApp.xcodeproj/project.pbxproj`
+**Verification:** Notification permission prompt appears at launch. Tasks schedule/cancel notifications correctly.

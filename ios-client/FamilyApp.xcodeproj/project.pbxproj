@@ -21,12 +21,36 @@
 		AA00010F /* AdminDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00010E /* AdminDashboardView.swift */; };
 		AA000111 /* TeenListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000110 /* TeenListView.swift */; };
 		AA000113 /* ChildGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000112 /* ChildGridView.swift */; };
-		BB000001 /* RoleRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000010 /* RoleRoutingTests.swift */; };
 		AA000201 /* Transaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000200 /* Transaction.swift */; };
 		AA000203 /* LedgerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000202 /* LedgerService.swift */; };
 		AA000205 /* LedgerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000204 /* LedgerViewModel.swift */; };
 		AA000207 /* LedgerSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000206 /* LedgerSectionView.swift */; };
 		AA000209 /* TeenLedgerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000208 /* TeenLedgerView.swift */; };
+		AA000301 /* Task.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000300 /* Task.swift */; };
+		AA000303 /* TaskService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000302 /* TaskService.swift */; };
+		FF000002 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF000001 /* NotificationService.swift */; };
+		AA000305 /* TaskListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000304 /* TaskListViewModel.swift */; };
+		AA000307 /* TeenTaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000306 /* TeenTaskListView.swift */; };
+		AA000309 /* ChildTaskGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000308 /* ChildTaskGridView.swift */; };
+		AA000311 /* AdminTaskInboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000310 /* AdminTaskInboxView.swift */; };
+		AA000401 /* EventDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000400 /* EventDraft.swift */; };
+		AA000403 /* EventService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000402 /* EventService.swift */; };
+		AA000405 /* EventDraftViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000404 /* EventDraftViewModel.swift */; };
+		AA000407 /* EventDraftReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000406 /* EventDraftReviewView.swift */; };
+		BB000001 /* RoleRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000010 /* RoleRoutingTests.swift */; };
+		CC000001 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000010 /* ShareViewController.swift */; };
+		CC000021 /* FamilyAppShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CC000020 /* FamilyAppShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DD000001 /* FamilyMember.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD000000 /* FamilyMember.swift */; };
+		DD000003 /* FamilyMemberService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD000002 /* FamilyMemberService.swift */; };
+		DD000005 /* FamilyMembersViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD000004 /* FamilyMembersViewModel.swift */; };
+		DD000007 /* FamilyMembersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD000006 /* FamilyMembersView.swift */; };
+		DD000009 /* AddMemberView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD000008 /* AddMemberView.swift */; };
+		EE000002 /* CreateTaskViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000001 /* CreateTaskViewModel.swift */; };
+		EE000004 /* CreateTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000003 /* CreateTaskView.swift */; };
+		EE000006 /* AdminTodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000005 /* AdminTodayView.swift */; };
+		EE000008 /* StatusBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000007 /* StatusBadge.swift */; };
+		EE000010 /* AdminMoneyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000009 /* AdminMoneyView.swift */; };
+		EE000012 /* AdminFamilyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000011 /* AdminFamilyView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,7 +61,28 @@
 			remoteGlobalIDString = AA000050;
 			remoteInfo = FamilyApp;
 		};
+		CC000070 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000070 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CC000050;
+			remoteInfo = FamilyAppShare;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CC000053 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CC000021 /* FamilyAppShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		AA000010 /* FamilyAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyAppApp.swift; sourceTree = "<group>"; };
@@ -55,13 +100,38 @@
 		AA00010E /* AdminDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminDashboardView.swift; sourceTree = "<group>"; };
 		AA000110 /* TeenListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeenListView.swift; sourceTree = "<group>"; };
 		AA000112 /* ChildGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChildGridView.swift; sourceTree = "<group>"; };
-		BB000010 /* RoleRoutingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoleRoutingTests.swift; sourceTree = "<group>"; };
-		BB000020 /* FamilyAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FamilyAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA000200 /* Transaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transaction.swift; sourceTree = "<group>"; };
 		AA000202 /* LedgerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerService.swift; sourceTree = "<group>"; };
 		AA000204 /* LedgerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerViewModel.swift; sourceTree = "<group>"; };
 		AA000206 /* LedgerSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerSectionView.swift; sourceTree = "<group>"; };
 		AA000208 /* TeenLedgerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeenLedgerView.swift; sourceTree = "<group>"; };
+		AA000300 /* Task.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Task.swift; sourceTree = "<group>"; };
+		AA000302 /* TaskService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskService.swift; sourceTree = "<group>"; };
+		FF000001 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		AA000304 /* TaskListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListViewModel.swift; sourceTree = "<group>"; };
+		AA000306 /* TeenTaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeenTaskListView.swift; sourceTree = "<group>"; };
+		AA000308 /* ChildTaskGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChildTaskGridView.swift; sourceTree = "<group>"; };
+		AA000310 /* AdminTaskInboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminTaskInboxView.swift; sourceTree = "<group>"; };
+		AA000400 /* EventDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventDraft.swift; sourceTree = "<group>"; };
+		AA000402 /* EventService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventService.swift; sourceTree = "<group>"; };
+		AA000404 /* EventDraftViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventDraftViewModel.swift; sourceTree = "<group>"; };
+		AA000406 /* EventDraftReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventDraftReviewView.swift; sourceTree = "<group>"; };
+		BB000010 /* RoleRoutingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoleRoutingTests.swift; sourceTree = "<group>"; };
+		BB000020 /* FamilyAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FamilyAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC000010 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		CC000011 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CC000020 /* FamilyAppShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FamilyAppShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DD000000 /* FamilyMember.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyMember.swift; sourceTree = "<group>"; };
+		DD000002 /* FamilyMemberService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyMemberService.swift; sourceTree = "<group>"; };
+		DD000004 /* FamilyMembersViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyMembersViewModel.swift; sourceTree = "<group>"; };
+		DD000006 /* FamilyMembersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyMembersView.swift; sourceTree = "<group>"; };
+		DD000008 /* AddMemberView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddMemberView.swift; sourceTree = "<group>"; };
+		EE000001 /* CreateTaskViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateTaskViewModel.swift; sourceTree = "<group>"; };
+		EE000003 /* CreateTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateTaskView.swift; sourceTree = "<group>"; };
+		EE000005 /* AdminTodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminTodayView.swift; sourceTree = "<group>"; };
+		EE000007 /* StatusBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadge.swift; sourceTree = "<group>"; };
+		EE000009 /* AdminMoneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminMoneyView.swift; sourceTree = "<group>"; };
+		EE000011 /* AdminFamilyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminFamilyView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -79,6 +149,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CC000030 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -86,6 +163,7 @@
 			isa = PBXGroup;
 			children = (
 				AA000041 /* FamilyApp */,
+				CC000040 /* FamilyAppShare */,
 				BB000040 /* FamilyAppUITests */,
 				AA000042 /* Products */,
 			);
@@ -94,7 +172,6 @@
 		AA000041 /* FamilyApp */ = {
 			isa = PBXGroup;
 			children = (
-				AA000010 /* FamilyAppApp.swift */,
 				AA000043 /* Models */,
 				AA000044 /* Views */,
 				AA000045 /* ViewModels */,
@@ -102,6 +179,7 @@
 				AA000047 /* Utilities */,
 				AA000012 /* Assets.xcassets */,
 				AA000048 /* Preview Content */,
+				AA000010 /* FamilyAppApp.swift */,
 			);
 			path = FamilyApp;
 			sourceTree = "<group>";
@@ -111,16 +189,9 @@
 			children = (
 				AA000020 /* FamilyApp.app */,
 				BB000020 /* FamilyAppUITests.xctest */,
+				CC000020 /* FamilyAppShare.appex */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		BB000040 /* FamilyAppUITests */ = {
-			isa = PBXGroup;
-			children = (
-				BB000010 /* RoleRoutingTests.swift */,
-			);
-			path = FamilyAppUITests;
 			sourceTree = "<group>";
 		};
 		AA000043 /* Models */ = {
@@ -128,6 +199,9 @@
 			children = (
 				AA000100 /* User.swift */,
 				AA000200 /* Transaction.swift */,
+				AA000300 /* Task.swift */,
+				AA000400 /* EventDraft.swift */,
+				DD000000 /* FamilyMember.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -150,6 +224,10 @@
 			children = (
 				AA000108 /* LoginViewModel.swift */,
 				AA000204 /* LedgerViewModel.swift */,
+				AA000304 /* TaskListViewModel.swift */,
+				AA000404 /* EventDraftViewModel.swift */,
+				DD000004 /* FamilyMembersViewModel.swift */,
+				EE000001 /* CreateTaskViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -161,34 +239,12 @@
 				AA000104 /* KeychainHelper.swift */,
 				AA00010A /* SessionManager.swift */,
 				AA000202 /* LedgerService.swift */,
+				AA000302 /* TaskService.swift */,
+				AA000402 /* EventService.swift */,
+				DD000002 /* FamilyMemberService.swift */,
+				FF000001 /* NotificationService.swift */,
 			);
 			path = Services;
-			sourceTree = "<group>";
-		};
-		AA000114 /* Admin */ = {
-			isa = PBXGroup;
-			children = (
-				AA00010E /* AdminDashboardView.swift */,
-				AA000206 /* LedgerSectionView.swift */,
-			);
-			path = Admin;
-			sourceTree = "<group>";
-		};
-		AA000115 /* Teen */ = {
-			isa = PBXGroup;
-			children = (
-				AA000110 /* TeenListView.swift */,
-				AA000208 /* TeenLedgerView.swift */,
-			);
-			path = Teen;
-			sourceTree = "<group>";
-		};
-		AA000116 /* Child */ = {
-			isa = PBXGroup;
-			children = (
-				AA000112 /* ChildGridView.swift */,
-			);
-			path = Child;
 			sourceTree = "<group>";
 		};
 		AA000047 /* Utilities */ = {
@@ -206,6 +262,60 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
+		AA000114 /* Admin */ = {
+			isa = PBXGroup;
+			children = (
+				AA00010E /* AdminDashboardView.swift */,
+				AA000206 /* LedgerSectionView.swift */,
+				AA000310 /* AdminTaskInboxView.swift */,
+				AA000406 /* EventDraftReviewView.swift */,
+				DD000006 /* FamilyMembersView.swift */,
+				DD000008 /* AddMemberView.swift */,
+				EE000003 /* CreateTaskView.swift */,
+				EE000005 /* AdminTodayView.swift */,
+				EE000007 /* StatusBadge.swift */,
+				EE000009 /* AdminMoneyView.swift */,
+				EE000011 /* AdminFamilyView.swift */,
+			);
+			path = Admin;
+			sourceTree = "<group>";
+		};
+		AA000115 /* Teen */ = {
+			isa = PBXGroup;
+			children = (
+				AA000110 /* TeenListView.swift */,
+				AA000208 /* TeenLedgerView.swift */,
+				AA000306 /* TeenTaskListView.swift */,
+			);
+			path = Teen;
+			sourceTree = "<group>";
+		};
+		AA000116 /* Child */ = {
+			isa = PBXGroup;
+			children = (
+				AA000112 /* ChildGridView.swift */,
+				AA000308 /* ChildTaskGridView.swift */,
+			);
+			path = Child;
+			sourceTree = "<group>";
+		};
+		BB000040 /* FamilyAppUITests */ = {
+			isa = PBXGroup;
+			children = (
+				BB000010 /* RoleRoutingTests.swift */,
+			);
+			path = FamilyAppUITests;
+			sourceTree = "<group>";
+		};
+		CC000040 /* FamilyAppShare */ = {
+			isa = PBXGroup;
+			children = (
+				CC000010 /* ShareViewController.swift */,
+				CC000011 /* Info.plist */,
+			);
+			path = FamilyAppShare;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -216,10 +326,12 @@
 				AA000051 /* Sources */,
 				AA000030 /* Frameworks */,
 				AA000052 /* Resources */,
+				CC000053 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				CC000071 /* PBXTargetDependency */,
 			);
 			name = FamilyApp;
 			productName = FamilyApp;
@@ -243,6 +355,22 @@
 			productReference = BB000020 /* FamilyAppUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		CC000050 /* FamilyAppShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CC000060 /* Build configuration list for PBXNativeTarget "FamilyAppShare" */;
+			buildPhases = (
+				CC000051 /* Sources */,
+				CC000030 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FamilyAppShare;
+			productName = FamilyAppShare;
+			productReference = CC000020 /* FamilyAppShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -251,7 +379,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 1500;
+				LastUpgradeCheck = 2630;
 				TargetAttributes = {
 					AA000050 = {
 						CreatedOnToolsVersion = 15.0;
@@ -259,6 +387,9 @@
 					BB000050 = {
 						CreatedOnToolsVersion = 15.0;
 						TestTargetID = AA000050;
+					};
+					CC000050 = {
+						CreatedOnToolsVersion = 15.0;
 					};
 				};
 			};
@@ -277,6 +408,7 @@
 			targets = (
 				AA000050 /* FamilyApp */,
 				BB000050 /* FamilyAppUITests */,
+				CC000050 /* FamilyAppShare */,
 			);
 		};
 /* End PBXProject section */
@@ -315,6 +447,28 @@
 				AA000205 /* LedgerViewModel.swift in Sources */,
 				AA000207 /* LedgerSectionView.swift in Sources */,
 				AA000209 /* TeenLedgerView.swift in Sources */,
+				AA000301 /* Task.swift in Sources */,
+				AA000303 /* TaskService.swift in Sources */,
+				FF000002 /* NotificationService.swift in Sources */,
+				AA000305 /* TaskListViewModel.swift in Sources */,
+				AA000307 /* TeenTaskListView.swift in Sources */,
+				AA000309 /* ChildTaskGridView.swift in Sources */,
+				AA000311 /* AdminTaskInboxView.swift in Sources */,
+				AA000401 /* EventDraft.swift in Sources */,
+				AA000403 /* EventService.swift in Sources */,
+				AA000405 /* EventDraftViewModel.swift in Sources */,
+				AA000407 /* EventDraftReviewView.swift in Sources */,
+				DD000001 /* FamilyMember.swift in Sources */,
+				DD000003 /* FamilyMemberService.swift in Sources */,
+				DD000005 /* FamilyMembersViewModel.swift in Sources */,
+				DD000007 /* FamilyMembersView.swift in Sources */,
+				DD000009 /* AddMemberView.swift in Sources */,
+				EE000002 /* CreateTaskViewModel.swift in Sources */,
+				EE000004 /* CreateTaskView.swift in Sources */,
+				EE000006 /* AdminTodayView.swift in Sources */,
+				EE000008 /* StatusBadge.swift in Sources */,
+				EE000010 /* AdminMoneyView.swift in Sources */,
+				EE000012 /* AdminFamilyView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -326,6 +480,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CC000051 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC000001 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -333,6 +495,11 @@
 			isa = PBXTargetDependency;
 			target = AA000050 /* FamilyApp */;
 			targetProxy = BB000070 /* PBXContainerItemProxy */;
+		};
+		CC000071 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CC000050 /* FamilyAppShare */;
+			targetProxy = CC000070 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -394,6 +561,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -449,6 +617,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -544,6 +713,50 @@
 			};
 			name = Release;
 		};
+		CC000082 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = FamilyAppShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../Frameworks",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.familyapp.FamilyApp.Share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CC000083 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = FamilyAppShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../Frameworks",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.familyapp.FamilyApp.Share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -570,6 +783,15 @@
 			buildConfigurations = (
 				BB000082 /* Debug */,
 				BB000083 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CC000060 /* Build configuration list for PBXNativeTarget "FamilyAppShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC000082 /* Debug */,
+				CC000083 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

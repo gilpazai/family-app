@@ -2,20 +2,21 @@ import SwiftUI
 
 struct AdminDashboardView: View {
     @ObservedObject private var sessionManager = SessionManager.shared
+    @StateObject private var membersViewModel = FamilyMembersViewModel()
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    if let userId = sessionManager.currentUser?.id.uuidString {
-                        LedgerSectionView(userId: userId)
-                    }
-                }
-                .padding()
-            }
-            .navigationTitle("Dashboard")
+        TabView {
+            AdminTodayView(membersViewModel: membersViewModel)
+                .tabItem { Label("Today", systemImage: "calendar") }
+
+            AdminMoneyView()
+                .tabItem { Label("Money", systemImage: "dollarsign.circle") }
+
+            AdminFamilyView(membersViewModel: membersViewModel)
+                .tabItem { Label("Family", systemImage: "person.3") }
         }
         .accessibilityIdentifier("adminDashboardView")
+        .task { await membersViewModel.loadMembers() }
     }
 }
 

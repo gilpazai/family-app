@@ -50,20 +50,30 @@ ios-client/FamilyApp/
 │   ├── User.swift              # id, email, displayName, role: UserRole
 │   ├── Transaction.swift       # id, userId, amount, type, description, referenceId, createdAt
 │   ├── Task.swift              # id, assigneeId, title, rewardAmount, status: TaskStatus
-│   └── EventDraft.swift        # id, rawText, parsedData, status, createdAt
+│   ├── EventDraft.swift        # id, rawText, parsedData, status, createdAt
+│   └── FamilyMember.swift      # id, email, displayName, role, dateOfBirth, createdAt
 ├── ViewModels/                 # ObservableObject classes. All business logic lives here.
 │   ├── LoginViewModel.swift
 │   ├── LedgerViewModel.swift
 │   ├── TaskListViewModel.swift
-│   └── EventDraftViewModel.swift
+│   ├── EventDraftViewModel.swift
+│   ├── FamilyMembersViewModel.swift
+│   └── CreateTaskViewModel.swift
 ├── Views/
 │   ├── RootRouterView.swift    # Role-based routing hub (reads SessionManager.currentUser.role)
 │   ├── LoginView.swift
 │   ├── Admin/
-│   │   ├── AdminDashboardView.swift
+│   │   ├── AdminDashboardView.swift  — TabView shell (Today/Money/Family tabs)
+│   │   ├── AdminTodayView.swift      — Today tab: tasks grouped by kid, pending review section
+│   │   ├── AdminMoneyView.swift      — Money tab: ledger deduction keypad
+│   │   ├── AdminFamilyView.swift     — Family tab: members list + event drafts
+│   │   ├── StatusBadge.swift         — Reusable status chip (Draft/To Do/Review/Done)
+│   │   ├── CreateTaskView.swift      — Sheet form: create task with schedule + verification
 │   │   ├── LedgerSectionView.swift   # Rapid-entry deduction keypad
 │   │   ├── AdminTaskInboxView.swift  # Swipe-to-approve pending tasks
-│   │   └── EventDraftReviewView.swift
+│   │   ├── EventDraftReviewView.swift
+│   │   ├── FamilyMembersView.swift   # List members + add button
+│   │   └── AddMemberView.swift       # Sheet form to create teen/child account
 │   ├── Teen/
 │   │   ├── TeenListView.swift
 │   │   ├── TeenLedgerView.swift      # Read-only transaction history
@@ -76,6 +86,8 @@ ios-client/FamilyApp/
 │   ├── LedgerService.swift
 │   ├── TaskService.swift
 │   ├── EventService.swift
+│   ├── FamilyMemberService.swift  # GET /auth/users + POST /auth/register wrapper
+│   ├── NotificationService.swift  # UNUserNotificationCenter wrapper; schedules/cancels local notifications
 │   ├── SessionManager.swift    # ObservableObject: stores User + JWT token
 │   └── KeychainHelper.swift    # Secure JWT storage
 └── Utilities/
@@ -139,7 +151,8 @@ database/
 │   ├── 002_create_users_table.sql
 │   ├── 003_create_transactions_table.sql
 │   ├── 004_create_tasks_table.sql
-│   └── 005_create_event_drafts_table.sql
+│   ├── 005_create_event_drafts_table.sql
+│   └── 006_add_task_scheduling.sql
 ├── run_migrations.sh
 └── README.md
 ```
@@ -185,6 +198,9 @@ database/
 | status | VARCHAR(20) | CHECK IN ('draft','assigned','pending_review','completed'), DEFAULT 'draft' |
 | requires_photo | BOOLEAN | DEFAULT false |
 | photo_url | TEXT | nullable |
+| due_date | DATE | nullable |
+| due_time | TIME | nullable |
+| notification_minutes_before | INTEGER | nullable, default 30 |
 | created_at | TIMESTAMPTZ | |
 | updated_at | TIMESTAMPTZ | |
 
@@ -210,6 +226,7 @@ All protected routes require `Authorization: Bearer <JWT>`.
 |--------|------|------|-------------|
 | POST | /auth/register | public | Create user. Body: `{email, password, displayName, role, dateOfBirth}` |
 | POST | /auth/login | public | Returns `{token, user}`. Token payload: `{userId, email, role}` |
+| GET | /auth/users | admin | Returns `{users[]}` — full family member list ordered by createdAt. |
 
 ### Ledger (`/ledger`)
 | Method | Path | Role | Description |
@@ -221,10 +238,12 @@ All protected routes require `Authorization: Bearer <JWT>`.
 ### Tasks (`/tasks`)
 | Method | Path | Role | Description |
 |--------|------|------|-------------|
-| POST | /tasks | admin | Create draft task. |
-| GET | /tasks | any | Admin: all. Others: assigned only. |
+| POST | /tasks | admin | Create draft task. Body: `{title, rewardAmount, assigneeId?, requiresPhoto?, dueDate?, dueTime?, notificationMinutesBefore?}` |
+| GET | /tasks | any | Admin: all. Others: assigned only. Optional: `?date=YYYY-MM-DD`, `?status=val1,val2`. |
 | GET | /tasks/:id | any | Single task. |
-| PATCH | /tasks/:id | any | Status transition + assignment. Validated by state machine. |
+| PATCH | /tasks/:id | any | Status transition OR field edit. Status validated by state machine. Editable fields: `title`, `description`, `rewardAmount`, `assigneeId`, `requiresPhoto`, `dueDate`, `dueTime`, `notificationMinutesBefore`. |
+| DELETE | /tasks/:id | admin | Delete task. Returns 204. |
+| POST | /tasks/:id/duplicate | admin | Copies task as new draft. Returns 201 with new task. |
 
 ### Events / NLP (`/events`)
 | Method | Path | Role | Description |
@@ -390,3 +409,6 @@ index.js
 | Date | Change | Triggered By |
 |------|--------|--------------|
 | 2026-03-17 | Initial architecture document created | Phase 0 setup complete |
+| 2026-03-18 | Added Family Members UI: GET /auth/users endpoint, FamilyMember model, FamilyMemberService, FamilyMembersViewModel, FamilyMembersView, AddMemberView | Family setup feature |
+| 2026-03-18 | Phase 7: Added task scheduling fields (due_date, due_time, notification_minutes_before), CreateTaskView, AdminDashboardView redesigned as TabView (Today/Money/Family), StatusBadge, AdminTodayView grouped by kid, teen/child views show all task statuses | Phase 7 UX Overhaul |
+| 2026-03-18 | Phase 8: Extended PATCH /tasks/:id to edit title/description/rewardAmount/requiresPhoto without status. Added DELETE /tasks/:id and POST /tasks/:id/duplicate (admin only). Added TaskService.updateTask/deleteTask/duplicateTask. CreateTaskViewModel/View extended for edit mode. AdminTodayView context menu (Edit/Duplicate/Delete). New NotificationService with rescheduleAll/cancel/schedule hooked into TaskListViewModel. Permission request at app launch. | Phase 8 Task CRUD + Notifications |
