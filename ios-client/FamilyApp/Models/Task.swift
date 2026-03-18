@@ -5,6 +5,15 @@ enum TaskStatus: String, Codable {
     case assigned
     case pendingReview = "pending_review"
     case completed
+
+    var displayName: String {
+        switch self {
+        case .draft: return "Draft"
+        case .assigned: return "Assigned"
+        case .pendingReview: return "Pending Review"
+        case .completed: return "Completed"
+        }
+    }
 }
 
 struct Task: Codable, Identifiable {

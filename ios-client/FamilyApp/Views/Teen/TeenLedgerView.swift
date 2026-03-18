@@ -3,12 +3,27 @@ import SwiftUI
 struct TeenLedgerView: View {
     let userId: String
     @StateObject private var viewModel = LedgerViewModel()
+    @State private var showRequestSheet = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            balanceHeader
-            Divider()
-            transactionList
+        NavigationStack {
+            VStack(spacing: 0) {
+                balanceHeader
+                Divider()
+                transactionList
+            }
+            .navigationTitle("My Money")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button { showRequestSheet = true } label: {
+                        Label("Request", systemImage: "plus.circle")
+                    }
+                }
+            }
+            .sheet(isPresented: $showRequestSheet) {
+                BalanceRequestView()
+            }
         }
         .task {
             await viewModel.loadBalance(userId: userId)
@@ -21,8 +36,14 @@ struct TeenLedgerView: View {
             Text("My Balance")
                 .font(.caption)
                 .foregroundColor(.secondary)
-            Text("$\(viewModel.balance as NSDecimalNumber, formatter: decimalFormatter)")
+            Text(ilsString(viewModel.balance))
                 .font(.system(size: 36, weight: .bold, design: .rounded))
+                .foregroundColor(viewModel.balance >= 0 ? .primary : .red)
+            Button { showRequestSheet = true } label: {
+                Label("Request adjustment", systemImage: "arrow.up.arrow.down.circle")
+                    .font(.caption)
+            }
+            .padding(.top, 2)
         }
         .frame(maxWidth: .infinity)
         .padding()
@@ -61,7 +82,7 @@ struct TransactionRowView: View {
                     .foregroundColor(.secondary)
             }
             Spacer()
-            Text("\(transaction.type == .credit ? "+" : "-")$\(transaction.amount as NSDecimalNumber, formatter: decimalFormatter)")
+            Text("\(transaction.type == .credit ? "+" : "-")\(ilsString(transaction.amount))")
                 .font(.subheadline)
                 .fontWeight(.semibold)
                 .foregroundColor(transaction.type == .credit ? .green : .red)
@@ -69,14 +90,6 @@ struct TransactionRowView: View {
         .padding(.vertical, 4)
     }
 }
-
-private let decimalFormatter: NumberFormatter = {
-    let f = NumberFormatter()
-    f.numberStyle = .decimal
-    f.minimumFractionDigits = 2
-    f.maximumFractionDigits = 2
-    return f
-}()
 
 #Preview {
     TeenLedgerView(userId: "preview-user-id")

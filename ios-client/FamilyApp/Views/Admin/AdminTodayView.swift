@@ -171,6 +171,21 @@ private struct TaskStatusRowView: View {
         .padding(.vertical, 8)
         .background(Color(.systemGray6))
         .cornerRadius(8)
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            Button(role: .destructive) {
+                _Concurrency.Task { await viewModel.deleteTask(task) }
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        }
+        .swipeActions(edge: .leading, allowsFullSwipe: false) {
+            Button {
+                editingTask = task
+            } label: {
+                Label("Edit", systemImage: "pencil")
+            }
+            .tint(.blue)
+        }
         .contextMenu {
             Button {
                 editingTask = task

@@ -51,6 +51,9 @@
 		EE000008 /* StatusBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000007 /* StatusBadge.swift */; };
 		EE000010 /* AdminMoneyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000009 /* AdminMoneyView.swift */; };
 		EE000012 /* AdminFamilyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000011 /* AdminFamilyView.swift */; };
+		FF000004 /* AdminAllTasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF000003 /* AdminAllTasksView.swift */; };
+		GG000002 /* BalanceRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = GG000001 /* BalanceRequest.swift */; };
+		GG000004 /* BalanceRequestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = GG000003 /* BalanceRequestView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -132,6 +135,9 @@
 		EE000007 /* StatusBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadge.swift; sourceTree = "<group>"; };
 		EE000009 /* AdminMoneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminMoneyView.swift; sourceTree = "<group>"; };
 		EE000011 /* AdminFamilyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminFamilyView.swift; sourceTree = "<group>"; };
+		FF000003 /* AdminAllTasksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminAllTasksView.swift; sourceTree = "<group>"; };
+		GG000001 /* BalanceRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BalanceRequest.swift; sourceTree = "<group>"; };
+		GG000003 /* BalanceRequestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BalanceRequestView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -202,6 +208,7 @@
 				AA000300 /* Task.swift */,
 				AA000400 /* EventDraft.swift */,
 				DD000000 /* FamilyMember.swift */,
+				GG000001 /* BalanceRequest.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -212,6 +219,7 @@
 				AA000011 /* ContentView.swift */,
 				AA000106 /* LoginView.swift */,
 				AA00010C /* RootRouterView.swift */,
+				GG000003 /* BalanceRequestView.swift */,
 				AA000114 /* Admin */,
 				AA000115 /* Teen */,
 				AA000116 /* Child */,
@@ -276,6 +284,7 @@
 				EE000007 /* StatusBadge.swift */,
 				EE000009 /* AdminMoneyView.swift */,
 				EE000011 /* AdminFamilyView.swift */,
+				FF000003 /* AdminAllTasksView.swift */,
 			);
 			path = Admin;
 			sourceTree = "<group>";
@@ -469,6 +478,9 @@
 				EE000008 /* StatusBadge.swift in Sources */,
 				EE000010 /* AdminMoneyView.swift in Sources */,
 				EE000012 /* AdminFamilyView.swift in Sources */,
+				FF000004 /* AdminAllTasksView.swift in Sources */,
+				GG000002 /* BalanceRequest.swift in Sources */,
+				GG000004 /* BalanceRequestView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

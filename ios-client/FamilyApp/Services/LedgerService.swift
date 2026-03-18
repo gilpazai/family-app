@@ -34,20 +34,77 @@ class LedgerService {
     }
 
     func submitDeduction(userId: String, amount: Decimal, description: String) async throws -> DeductionResponse {
-        let body = try JSONEncoder().encode([
+        let body: [String: Any] = [
             "userId": userId,
-            "amount": "\(amount)",
+            "amount": NSDecimalNumber(decimal: amount).doubleValue,
             "description": description,
-        ])
-        let request = try authorizedRequest(path: "/ledger/deduction", method: "POST", body: body)
+        ]
+        let encoded = try JSONSerialization.data(withJSONObject: body)
+        let request = try authorizedRequest(path: "/ledger/deduction", method: "POST", body: encoded)
         let (data, response) = try await URLSession.shared.data(for: request)
-        guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 201 else {
-            if let errorBody = try? JSONDecoder().decode([String: String].self, from: data),
-               let message = errorBody["error"] {
-                throw AuthError.serverError(message)
-            }
-            throw AuthError.invalidResponse
+        guard let http = response as? HTTPURLResponse, http.statusCode == 201 else {
+            throw apiError(from: data, fallback: "Deduction failed")
         }
         return try JSONDecoder().decode(DeductionResponse.self, from: data)
+    }
+
+    func submitCredit(userId: String, amount: Decimal, description: String) async throws -> DeductionResponse {
+        let body: [String: Any] = [
+            "userId": userId,
+            "amount": NSDecimalNumber(decimal: amount).doubleValue,
+            "description": description,
+        ]
+        let encoded = try JSONSerialization.data(withJSONObject: body)
+        let request = try authorizedRequest(path: "/ledger/credit", method: "POST", body: encoded)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse, http.statusCode == 201 else {
+            throw apiError(from: data, fallback: "Credit failed")
+        }
+        return try JSONDecoder().decode(DeductionResponse.self, from: data)
+    }
+
+    func submitRequest(amount: Decimal, type: TransactionType, reason: String) async throws -> BalanceRequest {
+        let body: [String: Any] = [
+            "amount": NSDecimalNumber(decimal: amount).doubleValue,
+            "type": type.rawValue,
+            "reason": reason,
+        ]
+        let encoded = try JSONSerialization.data(withJSONObject: body)
+        let request = try authorizedRequest(path: "/ledger/request", method: "POST", body: encoded)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse, http.statusCode == 201 else {
+            throw apiError(from: data, fallback: "Request failed")
+        }
+        return try JSONDecoder().decode(BalanceRequestResponse.self, from: data).request
+    }
+
+    func fetchPendingRequests() async throws -> [BalanceRequest] {
+        let request = try authorizedRequest(path: "/ledger/requests")
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            // Route not yet available or error — return empty rather than crash
+            return []
+        }
+        return try JSONDecoder().decode(BalanceRequestsResponse.self, from: data).requests
+    }
+
+    func reviewRequest(requestId: String, approve: Bool) async throws -> ReviewRequestResponse {
+        let body = try JSONSerialization.data(withJSONObject: ["status": approve ? "approved" : "rejected"])
+        let request = try authorizedRequest(path: "/ledger/requests/\(requestId)", method: "PATCH", body: body)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            throw apiError(from: data, fallback: "Review failed")
+        }
+        return try JSONDecoder().decode(ReviewRequestResponse.self, from: data)
+    }
+
+    /// Extracts a JSON `{"error":"..."}` message from an error response body,
+    /// falling back to a generic message if the body is HTML or unparseable.
+    private func apiError(from data: Data, fallback: String) -> AuthError {
+        if let body = try? JSONDecoder().decode([String: String].self, from: data),
+           let message = body["error"] {
+            return .serverError(message)
+        }
+        return .serverError(fallback)
     }
 }

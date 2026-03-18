@@ -51,7 +51,8 @@ ios-client/FamilyApp/
 │   ├── Transaction.swift       # id, userId, amount, type, description, referenceId, createdAt
 │   ├── Task.swift              # id, assigneeId, title, rewardAmount, status: TaskStatus
 │   ├── EventDraft.swift        # id, rawText, parsedData, status, createdAt
-│   └── FamilyMember.swift      # id, email, displayName, role, dateOfBirth, createdAt
+│   ├── FamilyMember.swift      # id, email, displayName, role, dateOfBirth, createdAt
+│   └── BalanceRequest.swift    # id, userId, amount, type, reason, status (pending/approved/rejected), displayName
 ├── ViewModels/                 # ObservableObject classes. All business logic lives here.
 │   ├── LoginViewModel.swift
 │   ├── LedgerViewModel.swift
@@ -63,9 +64,10 @@ ios-client/FamilyApp/
 │   ├── RootRouterView.swift    # Role-based routing hub (reads SessionManager.currentUser.role)
 │   ├── LoginView.swift
 │   ├── Admin/
-│   │   ├── AdminDashboardView.swift  — TabView shell (Today/Money/Family tabs)
-│   │   ├── AdminTodayView.swift      — Today tab: tasks grouped by kid, pending review section
-│   │   ├── AdminMoneyView.swift      — Money tab: ledger deduction keypad
+│   │   ├── AdminDashboardView.swift  — TabView shell (Today/Tasks/Money/Family tabs)
+│   │   ├── AdminTodayView.swift      — Today tab: tasks grouped by kid, pending review section; swipe-to-edit/delete, long-press context menu (Edit/Duplicate/Delete)
+│   │   ├── AdminAllTasksView.swift   — Tasks tab: all tasks grouped by status (Draft/Assigned/Pending Review/Completed); swipe-to-edit/delete, context menu (Edit/Duplicate/Delete)
+│   │   ├── AdminMoneyView.swift      — Money tab: all-kids ILS balance list; tap kid → credit/debit keypad sheet; pending requests section (approve/reject)
 │   │   ├── AdminFamilyView.swift     — Family tab: members list + event drafts
 │   │   ├── StatusBadge.swift         — Reusable status chip (Draft/To Do/Review/Done)
 │   │   ├── CreateTaskView.swift      — Sheet form: create task with schedule + verification
@@ -74,12 +76,13 @@ ios-client/FamilyApp/
 │   │   ├── EventDraftReviewView.swift
 │   │   ├── FamilyMembersView.swift   # List members + add button
 │   │   └── AddMemberView.swift       # Sheet form to create teen/child account
+│   ├── BalanceRequestView.swift  # Shared sheet: kids submit balance adjustment request (amount, type, reason)
 │   ├── Teen/
 │   │   ├── TeenListView.swift
-│   │   ├── TeenLedgerView.swift      # Read-only transaction history
+│   │   ├── TeenLedgerView.swift      # ILS balance, transaction history, "Request adjustment" button
 │   │   └── TeenTaskListView.swift    # One-tap "Mark Done"
 │   └── Child/
-│       ├── ChildGridView.swift
+│       ├── ChildGridView.swift       # TabView: tasks + My Money tab (ILS balance + "Ask for Money" button)
 │       └── ChildTaskGridView.swift   # Large icon grid, single tap target
 ├── Services/                   # Network layer. No business logic.
 │   ├── AuthService.swift
@@ -215,6 +218,21 @@ database/
 | created_at | TIMESTAMPTZ | |
 | updated_at | TIMESTAMPTZ | |
 
+### balance_requests
+| Column | Type | Constraints |
+|--------|------|-------------|
+| id | UUID | PK |
+| user_id | UUID | FK → users.id, NOT NULL |
+| amount | NUMERIC(12,2) | CHECK > 0, NOT NULL |
+| type | VARCHAR(10) | CHECK IN ('credit','debit'), NOT NULL |
+| reason | TEXT | NOT NULL |
+| status | VARCHAR(20) | CHECK IN ('pending','approved','rejected'), DEFAULT 'pending' |
+| reviewed_by | UUID | FK → users.id, nullable |
+| created_at | TIMESTAMPTZ | |
+| updated_at | TIMESTAMPTZ | |
+
+> **Currency:** All amounts stored as-is. Display layer renders with ₪ (ILS) symbol throughout.
+
 ---
 
 ## 4. API Contracts
@@ -234,6 +252,10 @@ All protected routes require `Authorization: Bearer <JWT>`.
 | GET | /ledger/balance/:userId | any | Admin: any user. Others: own only. Returns `{userId, balance}` |
 | GET | /ledger/transactions/:userId | any | Paginated (`?limit&offset`). Same RBAC as balance. |
 | POST | /ledger/deduction | admin | Body: `{userId, amount, description}`. Inserts debit row. |
+| POST | /ledger/credit | admin | Body: `{userId, amount, description}`. Inserts credit row. |
+| POST | /ledger/request | any | Body: `{amount, type, reason}`. Creates pending balance request for the caller. |
+| GET | /ledger/requests | admin | Returns all `status=pending` balance requests with user display names. |
+| PATCH | /ledger/requests/:id | admin | Body: `{status: 'approved'\|'rejected'}`. Approval inserts a transaction row. |
 
 ### Tasks (`/tasks`)
 | Method | Path | Role | Description |
@@ -412,3 +434,5 @@ index.js
 | 2026-03-18 | Added Family Members UI: GET /auth/users endpoint, FamilyMember model, FamilyMemberService, FamilyMembersViewModel, FamilyMembersView, AddMemberView | Family setup feature |
 | 2026-03-18 | Phase 7: Added task scheduling fields (due_date, due_time, notification_minutes_before), CreateTaskView, AdminDashboardView redesigned as TabView (Today/Money/Family), StatusBadge, AdminTodayView grouped by kid, teen/child views show all task statuses | Phase 7 UX Overhaul |
 | 2026-03-18 | Phase 8: Extended PATCH /tasks/:id to edit title/description/rewardAmount/requiresPhoto without status. Added DELETE /tasks/:id and POST /tasks/:id/duplicate (admin only). Added TaskService.updateTask/deleteTask/duplicateTask. CreateTaskViewModel/View extended for edit mode. AdminTodayView context menu (Edit/Duplicate/Delete). New NotificationService with rescheduleAll/cancel/schedule hooked into TaskListViewModel. Permission request at app launch. | Phase 8 Task CRUD + Notifications |
+| 2026-03-18 | Added AdminAllTasksView as new "Tasks" tab in AdminDashboardView — lists all tasks grouped by status with swipe-to-edit/delete and context menu (Edit/Duplicate/Delete). Added swipe actions (leading: Edit, trailing: Delete) to TaskStatusRowView in AdminTodayView for discoverability. Added TaskStatus.displayName computed property. | Task management FE |
+| 2026-03-18 | Money management overhaul: currency changed to ILS (₪) throughout. Added balance_requests table + 4 new ledger endpoints (POST /credit, POST /request, GET /requests, PATCH /requests/:id). AdminMoneyView redesigned — shows all kids' balances, per-kid credit/debit keypad sheet, pending requests with approve/reject. BalanceRequest model + BalanceRequestView (shared kid request form). TeenLedgerView updated with ILS + request button. ChildGridView extended with My Money tab (balance display + "Ask for Money"). LedgerViewModel extended with kidBalances, pendingRequests, approveRequest, rejectRequest, submitRequest, submitCredit. | Money management redesign |

@@ -9,7 +9,10 @@ struct AdminDashboardView: View {
             AdminTodayView(membersViewModel: membersViewModel)
                 .tabItem { Label("Today", systemImage: "calendar") }
 
-            AdminMoneyView()
+            AdminAllTasksView(membersViewModel: membersViewModel)
+                .tabItem { Label("Tasks", systemImage: "checklist") }
+
+            AdminMoneyView(membersViewModel: membersViewModel)
                 .tabItem { Label("Money", systemImage: "dollarsign.circle") }
 
             AdminFamilyView(membersViewModel: membersViewModel)
